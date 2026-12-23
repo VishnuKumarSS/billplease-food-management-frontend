@@ -1,17 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=sentient@1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  @font-face {
-    font-family: Heming;
-    src: url("./assets/fonts/heming-variable.ttf") format("truetype");
-    font-weight: 300 700;
-    font-display: swap;
-  }
-
   /* One hue, 45, at different strengths. Values are oklch lightness, chroma and hue. */
   :root {
     --ink: 0.2394 0.0066 285.9; /* #1f1f23 */
@@ -61,18 +55,17 @@
   }
   body {
     @apply bg-secondary font-primary text-foreground antialiased;
-    font-size: 17px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 1.45;
   }
   h1,
   h2 {
     @apply font-heading leading-none;
-    font-weight: 550;
+    font-weight: 500;
     letter-spacing: -0.02em;
-    word-spacing: 0.08em;
   }
   h1 {
-    @apply relative top-[0.07em] text-[28px] md:text-[32px];
+    @apply text-[28px] md:text-[32px];
   }
   h2 {
     @apply text-[22px];
@@ -102,9 +95,8 @@
   }
   .brand-name {
     @apply relative whitespace-nowrap font-heading leading-none text-name;
-    top: 0.07em; /* Heming's capitals sit high in their line */
     font-size: calc(var(--tile) * 0.84);
-    font-weight: 550;
+    font-weight: 500;
     letter-spacing: -0.02em;
   }
   .brand-rising {
@@ -116,7 +108,6 @@
   .brand-rising .brand-name {
     font-size: calc(var(--tile) * 1.208);
     line-height: 0.585; /* its feet end just above the tile's */
-    top: 0;
   }
 
   /*

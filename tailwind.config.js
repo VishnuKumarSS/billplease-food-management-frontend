@@ -18,8 +18,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        primary: ["Bricolage Grotesque", "sans-serif"],
-        heading: ["Heming", "Bricolage Grotesque", "sans-serif"],
+        primary: ["Manrope", "sans-serif"],
+        heading: ["Sentient", "serif"],
       },
       colors: {
         border: "oklch(var(--border) / <alpha-value>)",
