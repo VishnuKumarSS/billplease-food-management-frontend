@@ -18,7 +18,8 @@ export const auth = () => ({
 export const reason = (error, fallback) => {
   const data = error.response?.data;
   if (!data || typeof data !== "object") return fallback;
-  return [Object.values(data)[0]].flat().join(" ") || fallback;
+  const text = [Object.values(data)[0]].flat().join(" ");
+  return text ? text[0].toUpperCase() + text.slice(1) : fallback;
 };
 
 export const requestOTP = async (email) => {

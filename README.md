@@ -32,48 +32,50 @@ npm run dev
 # Screenshots
 
 ## Pagination for specific pages with complete backend implementation (Homepage, Orders section)
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/647c2a67-2fe0-42ec-b2dd-92c6447c80c4)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/pagination.png" alt="The second page of your orders, with buttons for each page"></a>
 
 ## Registration/Login flow
 > Register Page
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/db9d7a85-e031-47ff-8cad-bb77f413a01e)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/register.png" alt="Register page with username, email and password"></a>
 
 > Login with OTP (First Time)
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/8bbba546-0960-4432-8a37-48c4702e46da)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/otp-login.png" alt="Login page that also asks for the code from your email"></a>
 
 > Login page
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/d657a9bd-9f7b-4aa0-9242-ad94f26d2bd7)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/login.png" alt="Login page with email and password"></a>
 
 > Request New OTP
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/c172b743-fed2-4f73-90d4-e228e2fa60b4)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/request-otp.png" alt="Page that emails you a new login code"></a>
 
 ## OTP Authenticated users can view
 > Homepage (With food items)
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/7a8c9e09-46f7-4009-9bdc-a4ac59402628)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/menu.png" alt="Menu with dishes, prices, stock and your bill"></a>
 
 > Their Cart with items
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/95711988-e0b3-4902-bb8c-aceff048d37b)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/cart.png" alt="Cart with three dishes, their quantities and the total"></a>
 
 > Orders page 
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/5431dd49-8fcb-42f8-8c45-ceccfab5eace)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/orders.png" alt="Your orders, each drawn as a printed bill"></a>
 
-## Admin Featurs:
+## Admin Features:
 
 ### View every order (Including the orders made by themselves)
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/1bd42b12-a8d9-4f66-8de8-3634d8857eb5)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/all-orders.png" alt="Every order, with the name of the person who placed it"></a>
 
 ### Manage Food Items (Add, Edit and Delete)
 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/7c587acc-e8d6-4040-a414-8d1869043b72)
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/8038cb76-0385-463e-94ed-b0522bac53ee)
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/3f9f6452-5759-4b7d-ab15-f75988dbe3e0)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/manage-menu.png" alt="Manage menu page with price, stock and number sold"></a>
+
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/add-dish.png" alt="Empty form for a new dish, with a preview of it on the menu"></a>
+
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/edit-dish.png" alt="Form for changing a dish, filled in for Masala Dosa"></a>
 
 ## Not found page (For unmatching routes) 
-![image](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/816ca90a-ef67-421c-9556-d435ebead4be)
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/not-found.png" alt="Not found page with a button back to the menu"></a>
