@@ -4,10 +4,16 @@ const INK = "#1f1f23";
 const line = { stroke: INK, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" };
 const toast = { stroke: "#cf8238", strokeWidth: 2, strokeLinecap: "round", fill: "none" };
 
+/** Light on the steel rim. */
+const Shine = () => (
+  <path d="M13.5 45A49.5 49.5 0 0 1 32 19M39 15A49.5 49.5 0 0 1 45 12.8" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+);
+
 const Plate = () => (
   <>
     <circle cx="60" cy="60" r="54" fill="#e6e9ed" {...line} />
     <circle cx="60" cy="60" r="45" fill="#f6f7f9" stroke="#c3c9d0" strokeWidth="1.5" />
+    <Shine />
   </>
 );
 
@@ -64,6 +70,9 @@ const Cup = ({ fill, foam, bubbles = false }) => (
   <g transform="translate(60 60) scale(1.08) translate(-60 -60)">
     <circle cx="60" cy="60" r="50" fill="#e6e9ed" {...line} />
     <circle cx="60" cy="60" r="42" fill="#f6f7f9" stroke="#c3c9d0" strokeWidth="1.5" />
+    <g transform="translate(60 60) scale(0.926) translate(-60 -60)">
+      <Shine />
+    </g>
     <circle cx="60" cy="60" r="31" fill="#e6e9ed" {...line} />
     <circle cx="60" cy="60" r="25.5" fill={foam} stroke={INK} strokeWidth="1.5" />
     <path d="M44 63C43 51 53 42 64 44C75 46 80 57 75 67C70 77 58 79 51 73C47 70 45 67 44 63Z" fill={fill} />

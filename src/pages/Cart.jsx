@@ -22,13 +22,13 @@ const Cart = () => {
   return (
     <main className="flex flex-1 flex-col">
       <PageTitle>{placed ? "Order placed" : "Cart"}</PageTitle>
+      <Problem className="mx-5 my-4 md:mx-8">{error}</Problem>
       <Counter>
-        <Problem className="mx-4 mb-6">{error}</Problem>
         {placed ? (
           <>
             <Bill
               hatched
-              plated
+              pictures
               title={`Order ${placed.id}`}
               note={placed.created_at && when(placed.created_at)}
               lines={orderLines(placed)}
@@ -44,7 +44,14 @@ const Cart = () => {
           </>
         ) : (
           items && (
-            <Bill hatched title="Your bill" lines={cartLines(items)} onChange={change} empty="Your cart is empty.">
+            <Bill
+              hatched
+              pictures
+              title="Your bill"
+              lines={cartLines(items)}
+              onChange={change}
+              empty="Your cart is empty."
+            >
               {items.length > 0 ? (
                 <Button onClick={handlePlaceOrder} size="lg" className="mt-6 w-full">
                   Place order
