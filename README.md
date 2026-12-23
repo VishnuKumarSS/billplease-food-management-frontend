@@ -11,71 +11,91 @@ Robust food management application features role-based access, allowing restaura
 
 > [Backend Server Repository ➡️](https://github.com/VishnuKumarSS/billplease-food-management-backend)
 
-## Client side configurations
+## 🚀 Features
+- Registration with an email OTP that expires in 5 minutes
+- Menu with prices and the stock left for every dish
+- Cart with quantities and a running bill
+- Orders page with the full history of your orders
+- Admin exclusive features like adding, editing and deleting dishes, and viewing every order
+- Pagination for the menu and the orders
+- Pages protected by login and by role
 
-#### 1. Install npm packages:
+## Screenshots
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/menu.png" width="49%" alt="BillPlease: menu with dishes, prices, stock and your bill"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/cart.png" width="49%" alt="BillPlease: cart with three dishes, their quantities and the total"></a>
+  <br>Menu (left) and cart (right)
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/orders.png" width="49%" alt="BillPlease: your orders, each drawn as a printed bill"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/pagination.png" width="49%" alt="BillPlease: the second page of your orders, with buttons for each page"></a>
+  <br>Your orders (left) and moving between pages of orders (right)
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/register.png" width="49%" alt="BillPlease: register page with username, email and password"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/otp-login.png" width="49%" alt="BillPlease: login page that also asks for the code from your email"></a>
+  <br>Register (left) and log in with the code from your email (right)
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/login.png" width="49%" alt="BillPlease: login page with email and password"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/request-otp.png" width="49%" alt="BillPlease: page that emails you a new login code"></a>
+  <br>Log in (left) and get a new code (right)
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/all-orders.png" width="49%" alt="BillPlease: every order, with the name of the person who placed it"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/manage-menu.png" width="49%" alt="BillPlease: manage menu page with price, stock and number sold"></a>
+  <br>Every order (left) and manage the menu (right), for admins
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/add-dish.png" width="49%" alt="BillPlease: empty form for a new dish, with a preview of it on the menu"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/edit-dish.png" width="49%" alt="BillPlease: form for changing a dish, filled in for Masala Dosa"></a>
+  <br>Add a dish (left) and edit a dish (right), for admins
+</p>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/not-found.png" width="49%" alt="BillPlease: not found page with a button back to the menu"></a>
+  <br>Page not found
+</p>
+
+## 📚 What I've learned
+- Role-based access in React with protected routes
+- Token authentication between a React app and a Django REST API
+- OTP verification by email
+- Pagination from the backend to the page
+- And much more...
+
+## 🗺️ Diagrams
+**Flow diagram:**
+
+![BillPlease flow diagram](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/51d79e63-6b09-4009-8323-f02c757fd18c)
+
+**Entity relationship diagram:**
+
+![BillPlease entity relationship diagram](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/f5b0554f-2f8f-4096-bce4-9063e25a630e)
+
+## ⚡ Main Technologies
+<code>JavaScript</code> <code>ReactJS</code> <code>Vite</code> <code>Tailwind CSS</code> <code>React Router</code> <code>Axios</code> <code>Python</code> <code>Django REST Framework</code>
+
+## ⚙️ Installation
 ```bash
-npm i
+# Clone the repository to your local machine.
+git clone https://github.com/VishnuKumarSS/billplease-food-management-frontend.git
 ```
-
-#### 2. Run development server:
+**Install the required packages:**
 ```bash
-npm run dev
+$ npm install
 ```
+## Run the application:
+> Start the [backend server](https://github.com/VishnuKumarSS/billplease-food-management-backend) first. The app looks for it at http://localhost:8000.
 
-# Flow Diagram
-![Food Management System drawio 1](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/51d79e63-6b09-4009-8323-f02c757fd18c)
-
-# Entity Relationship Diagram
-![Food Management System ER diagram 1](https://github.com/VishnuKumarSS/Food-Management-System-ReactJS-FE/assets/90044424/f5b0554f-2f8f-4096-bce4-9063e25a630e)
-
-# Screenshots
-
-## Pagination for specific pages with complete backend implementation (Homepage, Orders section)
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/pagination.png" alt="The second page of your orders, with buttons for each page"></a>
-
-## Registration/Login flow
-> Register Page
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/register.png" alt="Register page with username, email and password"></a>
-
-> Login with OTP (First Time)
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/otp-login.png" alt="Login page that also asks for the code from your email"></a>
-
-> Login page
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/login.png" alt="Login page with email and password"></a>
-
-> Request New OTP
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/request-otp.png" alt="Page that emails you a new login code"></a>
-
-## OTP Authenticated users can view
-> Homepage (With food items)
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/menu.png" alt="Menu with dishes, prices, stock and your bill"></a>
-
-> Their Cart with items
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/cart.png" alt="Cart with three dishes, their quantities and the total"></a>
-
-> Orders page 
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/orders.png" alt="Your orders, each drawn as a printed bill"></a>
-
-## Admin Features:
-
-### View every order (Including the orders made by themselves)
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/all-orders.png" alt="Every order, with the name of the person who placed it"></a>
-
-### Manage Food Items (Add, Edit and Delete)
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/manage-menu.png" alt="Manage menu page with price, stock and number sold"></a>
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/add-dish.png" alt="Empty form for a new dish, with a preview of it on the menu"></a>
-
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/edit-dish.png" alt="Form for changing a dish, filled in for Masala Dosa"></a>
-
-## Not found page (For unmatching routes) 
-<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/screens/not-found.png" alt="Not found page with a button back to the menu"></a>
+```bash
+$ npm run dev
+```
+**View the app:**
+> Open http://localhost:5173 (or the address shown in your console) in your web browser to view the app.
