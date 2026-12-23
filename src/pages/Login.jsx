@@ -1,21 +1,17 @@
 import { useState } from "react";
-
 import { jwtDecode } from "jwt-decode";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-import { api } from "@services/api";
+import Entry from "@components/Entry";
+import Field, { Problem } from "@components/Field";
 import { Button } from "@components/ui/button";
-import { Input } from "@components/ui/input";
-import { Label } from "@components/ui/label";
+import { api, reason } from "@services/api";
 
 const Login = ({ withotp = false }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOTP] = useState("");
-
-  console.log("withotp:", withotp);
-
   const [error, setError] = useState("");
 
   const handleLogin = async (e) => {
@@ -26,68 +22,58 @@ const Login = ({ withotp = false }) => {
         password,
         otp, // Include OTP in login request if available
       });
-      const responseData = response.data;
-      const accessToken = responseData.access;
-      const refreshToken = responseData.refresh;
+      const { access, refresh } = response.data;
 
-      let decodedToken = jwtDecode(accessToken);
-
-      localStorage.setItem("token", accessToken);
-      localStorage.setItem("refresh", refreshToken);
-      localStorage.setItem("userData", JSON.stringify(decodedToken));
+      localStorage.setItem("token", access);
+      localStorage.setItem("refresh", refresh);
+      localStorage.setItem("userData", JSON.stringify(jwtDecode(access)));
 
       navigate("/");
     } catch (error) {
-      setError(error.message);
+      setError(reason(error, "You weren't logged in. Try again."));
       navigate("/otp-login");
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-8">
-      <h1>Login User</h1>
-      <form onSubmit={handleLogin} className="w-1/3">
-        <Label htmlFor="email">Email</Label>
-
-        <Input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
+    <Entry
+      title={withotp ? "Log in with a code" : "Log in"}
+      onSubmit={handleLogin}
+      below={
+        <>
+          <p>
+            New here? <Link to="/register">Register</Link>
+          </p>
+          {withotp ? (
+            <p>
+              No code? <Link to="/request-otp">Get a new one</Link>
+            </p>
+          ) : (
+            <p>
+              Got a code by email? <Link to="/otp-login">Log in with it</Link>
+            </p>
+          )}
+        </>
+      }
+    >
+      <Problem>{error}</Problem>
+      <Field id="email" label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <Field id="password" label="Password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      {withotp && (
+        <Field
+          id="otp"
+          label="Code from your email"
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          required={false}
+          value={otp}
+          onChange={(e) => setOTP(e.target.value)}
         />
-
-        <Label htmlFor="password">Password</Label>
-        <Input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-        />
-
-        {withotp && (
-          <>
-            <Label htmlFor="text">Enter your OTP</Label>
-            <Input
-              type="text"
-              value={otp}
-              onChange={(e) => setOTP(e.target.value)}
-              placeholder="OTP"
-            />
-          </>
-        )}
-        <Button type="submit" className="w-full mt-8">
-          Login
-        </Button>
-      </form>
-      {!withotp && (
-        <div>
-          <Link to={"/otp-login"}>
-            <Button variant="outline">Login with OTP</Button>
-          </Link>
-        </div>
       )}
-      {error && <p className="text-red-500 mt-2">{error}</p>}
-    </div>
+      <Button type="submit">Log in</Button>
+    </Entry>
   );
 };
 

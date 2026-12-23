@@ -1,181 +1,67 @@
-import React, { useState, useEffect } from "react";
-import FoodItem from "@/components/FoodItem";
-import { api } from "@services/api";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+import { Link } from "react-router-dom";
 
+import Bill from "@components/Bill";
+import { Problem } from "@components/Field";
+import FoodItem from "@components/FoodItem";
+import Pages from "@components/Pages";
+import PageTitle from "@components/PageTitle";
+import { Button } from "@components/ui/button";
+import { useCart } from "@hooks/useCart";
+import { usePaged } from "@hooks/usePaged";
+
+import { cartLines, money, total } from "@/lib/format";
+
+/** The menu on the left, and the bill filling up on the right. */
 function Home() {
-  const [foodItems, setFoodItems] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [previousPage, setPreviousPage] = useState(null);
-  const [nextPage, setNextPage] = useState(null);
-  const token = localStorage.getItem("token");
-  const pageSize = 10;
-
-  const fetchData = async (page, pageSize) => {
-    try {
-      const [foodResponse, cartResponse] = await Promise.all([
-        api.get(`/food/food-items/?page=${page}&page_size=${pageSize}`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }),
-        api.get("/orders/cart/", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }),
-      ]);
-
-      const foodData = foodResponse.data;
-      const cartData = cartResponse.data;
-      setPreviousPage(foodData?.previous);
-      setNextPage(foodData?.next);
-
-      // Merge the cart quantities into the food items
-      const itemsWithQuantity = foodData.results.map((item) => {
-        const cartItem = cartData.items.find(
-          (cartItem) => cartItem.food_item.id === item.id
-        );
-        return {
-          ...item,
-          quantity: cartItem ? cartItem.quantity : 0,
-        };
-      });
-
-      setFoodItems(itemsWithQuantity);
-      setTotalPages(Math.ceil(foodData.count / pageSize));
-    } catch (error) {
-      console.error("There was an error fetching the data!", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchData(currentPage, pageSize);
-  }, [token, currentPage]);
-
-  const handleQuantityChange = (foodItemId, newQuantity, numberOfQuantity) => {
-    console.log("Changing quantity for item", foodItemId, "to", newQuantity);
-    api
-      .post(
-        "/orders/cart/items/",
-        {
-          food_item: foodItemId,
-          quantity: numberOfQuantity,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      )
-      .then((response) => {
-        setFoodItems((prevItems) => {
-          return prevItems.map((item) =>
-            item.id === foodItemId ? { ...item, quantity: newQuantity } : item
-          );
-        });
-      })
-      .catch((error) => {
-        console.error("There was an error updating the cart item!", error);
-      });
-  };
-
-  const handleIncrease = (foodItemId, currentQuantity) => {
-    handleQuantityChange(foodItemId, currentQuantity + 1, 1);
-  };
-
-  const handleDecrease = (foodItemId, currentQuantity) => {
-    handleQuantityChange(foodItemId, currentQuantity - 1, -1);
-  };
-
-  const handlePageChange = ({
-    newPage,
-    previousPageClicked = false,
-    nextPageClicked = false,
-  }) => {
-    if (
-      (previousPageClicked === true && previousPage !== null) ||
-      (nextPageClicked === true && nextPage !== null) ||
-      (newPage > 0 && newPage <= totalPages)
-    ) {
-      setCurrentPage(newPage);
-    }
-  };
-
-  const renderPaginationLinks = () => {
-    let links = [];
-    for (let i = 1; i <= totalPages; i++) {
-      links.push(
-        <PaginationItem key={i}>
-          <PaginationLink
-            href="#"
-            isActive={i === currentPage}
-            onClick={() => handlePageChange({ newPage: i })}
-          >
-            {i}
-          </PaginationLink>
-        </PaginationItem>
-      );
-    }
-    console.log("links", links);
-    return links;
-  };
+  const { rows, error, ...paging } = usePaged("/food/food-items/", 10);
+  const { items, change, error: cartError } = useCart();
+  const lines = cartLines(items ?? []);
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1>Food Menu</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {foodItems.map((item) => (
-          <FoodItem
-            key={item.id}
-            item={item}
-            handleIncrease={handleIncrease}
-            handleDecrease={handleDecrease}
-          />
-        ))}
+    <main className="grid flex-1 md:grid-cols-[minmax(0,1fr)_340px]">
+      <div>
+        <PageTitle>Menu</PageTitle>
+        <Problem className="mx-5 my-4 md:mx-8">{error || cartError}</Problem>
+        {rows?.length === 0 && <p className="px-5 py-6 md:px-8">The menu is empty right now.</p>}
+        <ul>
+          {rows?.map((item) => (
+            <FoodItem
+              key={item.id}
+              item={item}
+              quantity={lines.find((line) => line.id === item.id)?.quantity ?? 0}
+              onChange={change}
+              disabled={!items}
+            />
+          ))}
+        </ul>
+        <Pages {...paging} />
       </div>
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious
-              href="#"
-              onClick={() =>
-                handlePageChange({
-                  newPage: currentPage - 1,
-                  previousPageClicked: true,
-                })
-              }
-              disabled={currentPage === 1}
-            />
-          </PaginationItem>
-          {renderPaginationLinks()}
-          {/* <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem> */}
-          <PaginationItem>
-            <PaginationNext
-              href="#"
-              onClick={() =>
-                handlePageChange({
-                  newPage: currentPage + 1,
-                  nextPageClicked: true,
-                })
-              }
-              disabled={currentPage === totalPages}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-    </div>
+
+      <aside className="border-l bg-secondary p-8 max-md:hidden">
+        <div className="sticky top-8">
+          <Bill hatched title="Your bill" lines={lines} empty="Add something from the menu.">
+            {count > 0 && (
+              <Button asChild className="mt-5 w-full">
+                <Link to="/cart">Go to cart</Link>
+              </Button>
+            )}
+          </Bill>
+        </div>
+      </aside>
+
+      {count > 0 && (
+        <Link
+          to="/cart"
+          className="sticky bottom-0 flex justify-between border-t-2 border-foreground bg-primary px-5 py-4 font-medium text-primary-foreground md:hidden"
+        >
+          <span>
+            {count} {count === 1 ? "item" : "items"}, {money(total(lines))}
+          </span>
+          <span className="underline underline-offset-4">Go to cart</span>
+        </Link>
+      )}
+    </main>
   );
 }
 

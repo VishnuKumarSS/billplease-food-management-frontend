@@ -1,0 +1,65 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+
+import { reason } from "@services/api";
+
+import { money } from "@/lib/format";
+import Field, { Problem } from "./Field";
+import PageTitle from "./PageTitle";
+import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
+
+/** The form behind both "Add a dish" and "Edit a dish". */
+const FoodForm = ({ title, action, start, onSave }) => {
+  const [formData, setFormData] = useState(start);
+  const [error, setError] = useState("");
+
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await onSave(formData);
+    } catch (error) {
+      setError(reason(error, "The dish wasn't saved. Try again."));
+    }
+  };
+
+  const field = (id) => ({ id, value: formData[id], onChange: handleChange });
+
+  return (
+    <main className="flex flex-1 flex-col">
+      <PageTitle>{title}</PageTitle>
+      <div className="grid flex-1 md:grid-cols-[minmax(0,1fr)_380px]">
+        <form onSubmit={handleSubmit} className="grid w-full max-w-xl content-start gap-5 px-5 py-8 md:px-8">
+          <Problem>{error}</Problem>
+          <Field label="Name" {...field("name")} maxLength={255} />
+          <Field label="Description" as={Textarea} {...field("description")} />
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Price in ₹" type="number" min="0" step="0.01" {...field("price")} />
+            <Field label="Available" type="number" min="0" {...field("quantity_available")} />
+          </div>
+          <div className="mt-2 flex gap-3">
+            <Button type="submit">{action}</Button>
+            <Button asChild variant="outline">
+              <Link to="/manage-food-items">Cancel</Link>
+            </Button>
+          </div>
+        </form>
+        <aside className="border-t bg-secondary p-5 md:border-l md:border-t-0 md:p-8">
+          <p className="mb-3 text-muted-foreground">On the menu</p>
+          <div className="flex gap-4 border-2 border-foreground bg-card p-5">
+            <div className="min-w-0 flex-1">
+              <h3 className="break-words">{formData.name || "Name"}</h3>
+              <p className="break-words text-muted-foreground">{formData.description || "Description"}</p>
+            </div>
+            <span className="text-lg font-medium">{money(formData.price || 0)}</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+};
+
+export default FoodForm;

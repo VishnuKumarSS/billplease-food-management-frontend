@@ -1,107 +1,153 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  @font-face {
+    font-family: Heming;
+    src: url("./assets/fonts/heming-variable.ttf") format("truetype");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+
+  /* One hue, 45, at different strengths. Values are oklch lightness, chroma and hue. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+    --ink: 0.2394 0.0066 285.9; /* #1f1f23 */
+    --tint: 0.95 0.034 45;
+    --rule: 0.875 0.05 45;
+    --hatch: 0.8 0.075 45;
+    --name: 0.66 0.13 45; /* large text only */
+    --icon: 0.77 0.14 45;
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --background: 1 0 0;
+    --foreground: var(--ink);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
+    --card: 1 0 0;
+    --card-foreground: var(--ink);
 
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
+    --popover: 1 0 0;
+    --popover-foreground: var(--ink);
 
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
+    --primary: var(--icon);
+    --primary-foreground: var(--ink);
 
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
+    --secondary: var(--tint);
+    --secondary-foreground: var(--ink);
 
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
+    --muted: var(--tint);
+    --muted-foreground: 0.47 0.035 45;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
+    --accent: 0.91 0.05 45;
+    --accent-foreground: var(--ink);
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
+    --destructive: 0.47 0.14 28;
+    --destructive-foreground: 1 0 0;
+
+    --border: var(--rule);
+    --input: var(--ink);
+    --ring: var(--ink);
 
     --radius: 0.5rem;
   }
 
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-border font-secondary;
+    @apply border-border;
+  }
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring));
+    outline-offset: 2px;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-secondary font-primary text-foreground antialiased;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  h1,
+  h2 {
+    @apply font-heading leading-none;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    word-spacing: 0.08em;
+  }
+  h1 {
+    @apply relative top-[0.07em] text-[28px] md:text-[32px];
+  }
+  h2 {
+    @apply text-[22px];
+  }
+  h3 {
+    @apply text-lg font-medium leading-tight;
   }
 }
 
+@layer components {
+  /* The logo tile and the name, both sized from --tile. */
+  .brand {
+    @apply inline-flex items-center;
+    --tile: 32px;
+    gap: calc(var(--tile) * 0.3);
+  }
+  .brand-tile {
+    @apply grid shrink-0 place-items-center bg-primary text-foreground;
+    width: var(--tile);
+    height: var(--tile);
+    border: max(2px, calc(var(--tile) * 0.0486)) solid;
+    border-radius: calc(var(--tile) * 0.18);
+    box-shadow: max(2px, calc(var(--tile) * 0.0556)) max(2px, calc(var(--tile) * 0.0556)) 0 currentColor;
+  }
+  .brand-tile svg {
+    width: calc(var(--tile) * 0.611);
+  }
+  .brand-name {
+    @apply relative whitespace-nowrap font-heading leading-none text-name;
+    top: 0.07em; /* Heming's capitals sit high in their line */
+    font-size: calc(var(--tile) * 0.84);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .brand-rising {
+    @apply flex items-end justify-center;
+    --tile: min(48px, 10.8vw);
+    gap: calc(var(--tile) * 0.205);
+    margin-bottom: calc(var(--tile) * -0.15);
+  }
+  .brand-rising .brand-name {
+    font-size: calc(var(--tile) * 1.208);
+    line-height: 0.585; /* its feet end just above the tile's */
+    top: 0;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  @apply font-primary;
-}
+  /*
+   * A printed bill: dashed rules between its parts and a torn edge at the bottom.
+   * The outline is an ink bill with a white one, slightly smaller, on top.
+   */
+  .bill {
+    @apply relative isolate px-6 pb-9 pt-6;
+    --teeth: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg);
+  }
+  .bill::before,
+  .bill::after {
+    @apply absolute inset-0 bg-foreground;
+    content: "";
+    z-index: -1;
+    -webkit-mask: var(--teeth) 50% 0 / 14px calc(100% - 1px) repeat-x;
+    mask: var(--teeth) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  }
+  .bill::after {
+    @apply bg-card;
+    inset: 2px 2px 2.8px;
+  }
+  .bill-rule {
+    @apply border-t-[1.5px] border-dashed border-foreground/40;
+  }
 
-h1 {
-  @apply text-4xl font-extrabold;
-}
-
-h2 {
-  @apply text-3xl;
-}
-
-h3 {
-  @apply text-2xl;
-}
-
-h4 {
-  @apply text-xl;
-}
-
-h5 {
-  @apply text-lg;
-}
-
-h6 {
-  @apply text-base;
+  .hatch {
+    background: repeating-linear-gradient(135deg, oklch(var(--hatch)) 0 1.5px, transparent 1.5px 8px);
+  }
+  /* Down the right side of a bill. */
+  .bill > .hatch {
+    @apply absolute bottom-3 left-full top-4 w-3;
+  }
 }

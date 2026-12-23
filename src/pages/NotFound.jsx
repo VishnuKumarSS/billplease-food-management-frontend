@@ -1,18 +1,21 @@
-import { Button } from "@components/ui/button";
 import { Link } from "react-router-dom";
 
-const NotFound = () => {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2">
-      <h1 className="text-9xl font-black">404</h1>
-      <h2 className="text-gray-500 font-primary font-semibold">
-        Page Not Found
-      </h2>
-      <Button className="border-2 border-dashed border-black">
-        <Link to={"/"}>Go back home</Link>
-      </Button>
-    </div>
-  );
-};
+import Counter from "@components/Counter";
+import { Button } from "@components/ui/button";
+
+const NotFound = () => (
+  <main className="flex flex-1 flex-col">
+    <Counter>
+      <section className="bill">
+        <i className="hatch" aria-hidden="true" />
+        <h1 className="pb-5">Not on the menu</h1>
+        <p className="bill-rule pt-4">This page doesn't exist.</p>
+        <Button asChild className="mt-5">
+          <Link to="/">See the menu</Link>
+        </Button>
+      </section>
+    </Counter>
+  </main>
+);
 
 export default NotFound;

@@ -1,7 +1,15 @@
-# Food Management System
+# BillPlease
+
+<a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/billplease.png" alt="BillPlease: the menu with dishes, prices and your bill"></a>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/billplease-2.png" width="49%" alt="BillPlease: the Manage menu page with price, stock and number sold"></a>
+  <a href="https://github.com/VishnuKumarSS/billplease-food-management-frontend"><img src="docs/images/billplease-3.png" width="49%" alt="BillPlease: your orders, each drawn as a printed bill"></a>
+</p>
+
 Robust food management application features role-based access, allowing restaurant owners to authorize workers to manage inventory, view sold items, and handle orders. It includes secure email OTP verification with a 5-minute expiration to ensure authentication. Backend performance is optimized through data pagination, enhancing efficiency. Regular users can manage their cart and orders, with all actions securely authenticated.
 
-> [Backend Server Repository ➡️](https://github.com/VishnuKumarSS/Food-Management-System-Django-BE)
+> [Backend Server Repository ➡️](https://github.com/VishnuKumarSS/billplease-food-management-backend)
 
 ## Client side configurations
 
