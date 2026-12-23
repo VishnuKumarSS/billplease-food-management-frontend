@@ -31,7 +31,7 @@ const Stepper = ({ name, quantity, available, onChange, disabled = false, filled
           >
             <Sign />
           </button>
-          <span className="grid w-8 place-items-center" aria-live="polite">
+          <span className="grid min-w-8 place-items-center" aria-live="polite">
             {quantity}
           </span>
         </>

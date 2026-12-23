@@ -18,8 +18,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        primary: ["Manrope", "sans-serif"],
-        heading: ["Sentient", "serif"],
+        primary: ["Manrope", "system-ui", "sans-serif"],
+        heading: ["Sentient", "Georgia", "serif"],
       },
       colors: {
         border: "oklch(var(--border) / <alpha-value>)",

@@ -15,7 +15,7 @@ const OrderWall = ({ title, path, empty, noteFor }) => {
       <PageTitle>{title}</PageTitle>
       <Problem className="mx-5 mt-6 md:mx-8">{error}</Problem>
       {rows?.length === 0 && <p className="px-5 py-6 md:px-8">{empty}</p>}
-      <ul className="grid items-start gap-6 px-5 pt-7 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 items-start gap-6 px-5 pt-7 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
         {rows?.map((order) => (
           <li key={order.id}>
             <Bill

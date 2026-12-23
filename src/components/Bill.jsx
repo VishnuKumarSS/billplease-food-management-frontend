@@ -24,36 +24,38 @@ const Bill = ({ title, note, lines, onChange, empty, children, hatched = false, 
       <>
         <ul className={`bill-rule py-4 ${pictures ? "space-y-3" : "space-y-2"}`}>
           {lines.map((line) => (
-            <li key={line.id} className={`flex items-center gap-3 ${fresh ? "bill-line" : ""}`}>
-              {pictures ? (
-                <Dish name={line.name} className={onChange ? "w-14 max-sm:hidden" : "w-10"} />
-              ) : (
-                <span className="w-5 shrink-0 text-muted-foreground">{line.quantity}</span>
-              )}
-              <span className="min-w-0 flex-1 break-words">
-                {line.name}
+            <li key={line.id} className={fresh ? "bill-line" : ""}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {pictures ? (
+                  <Dish name={line.name} className={onChange ? "w-14 max-sm:hidden" : "w-10"} />
+                ) : (
+                  <span className="min-w-5 shrink-0 text-muted-foreground">{line.quantity}</span>
+                )}
+                <span className="min-w-0 flex-[1_1_6rem] break-words">
+                  {line.name}
+                  {onChange && (
+                    <span className="block text-[15px] leading-tight text-muted-foreground">{money(line.price)} each</span>
+                  )}
+                  {pictures && !onChange && line.quantity > 1 && (
+                    <span className="whitespace-nowrap text-muted-foreground"> x {line.quantity}</span>
+                  )}
+                </span>
                 {onChange && (
-                  <span className="block text-[15px] leading-tight text-muted-foreground">{money(line.price)} each</span>
+                  <Stepper
+                    name={line.name}
+                    quantity={line.quantity}
+                    available={line.food.quantity_available}
+                    onChange={(by) => onChange(line.food, by)}
+                  />
                 )}
-                {pictures && !onChange && line.quantity > 1 && (
-                  <span className="whitespace-nowrap text-muted-foreground"> x {line.quantity}</span>
-                )}
-              </span>
-              {onChange && (
-                <Stepper
-                  name={line.name}
-                  quantity={line.quantity}
-                  available={line.food.quantity_available}
-                  onChange={(by) => onChange(line.food, by)}
-                />
-              )}
-              <span className={onChange ? "w-16 text-right" : ""}>{money(line.price * line.quantity)}</span>
+                <span className={`ml-auto text-right ${onChange ? "min-w-16" : ""}`}>{money(line.price * line.quantity)}</span>
+              </div>
             </li>
           ))}
         </ul>
-        <p className="bill-rule flex items-baseline justify-between pt-4 text-[22px] font-medium">
+        <p className="bill-rule flex flex-wrap items-baseline justify-between gap-x-4 pt-4 text-[22px] font-medium">
           <span>Total</span>
-          <span>{money(total(lines))}</span>
+          <span className="ml-auto">{money(total(lines))}</span>
         </p>
       </>
     )}

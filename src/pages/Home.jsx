@@ -25,9 +25,9 @@ function Home() {
         <div className="min-w-0">
           <Problem className="mx-5 my-4 md:mx-8">{error || cartError}</Problem>
           {rows?.length === 0 && <p className="px-5 py-6 md:px-8">The menu is empty right now.</p>}
-          <ul className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="menu grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {rows?.map((item) => (
-              <li key={item.id} className="border-b border-r">
+              <li key={item.id}>
                 <FoodItem
                   item={item}
                   quantity={lines.find((line) => line.id === item.id)?.quantity}

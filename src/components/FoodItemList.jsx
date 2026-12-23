@@ -63,8 +63,8 @@ const FoodItemList = () => {
                   <div className="flex items-center gap-4">
                     <Dish name={item.name} className="w-12" />
                     <div className="min-w-0">
-                      <h3 className="break-words">{item.name}</h3>
-                      <p className="break-words text-muted-foreground">{item.description}</p>
+                      <h3 className="[overflow-wrap:anywhere]">{item.name}</h3>
+                      <p className="text-muted-foreground [overflow-wrap:anywhere]">{item.description}</p>
                     </div>
                   </div>
                 </td>

@@ -28,7 +28,7 @@ const ADMIN = [
 
 /** The page you're on is a tinted column of the header. */
 const TAB =
-  "flex items-center border-x border-transparent px-4 font-medium -outline-offset-4 hover:bg-secondary aria-[current=page]:border-border aria-[current=page]:bg-secondary";
+  "flex items-center whitespace-nowrap border-x border-transparent px-2 lg:px-4 font-medium -outline-offset-4 hover:bg-secondary aria-[current=page]:border-border aria-[current=page]:bg-secondary";
 const ROW =
   "block w-full border-b px-6 py-3.5 text-left font-medium -outline-offset-4 hover:bg-secondary aria-[current=page]:bg-secondary";
 
@@ -48,7 +48,7 @@ export default function Navbar() {
       <Link to="/">
         <Brand />
       </Link>
-      <nav className="ml-7 flex flex-1 self-stretch text-base max-md:hidden">
+      <nav className="ml-4 flex flex-1 lg:ml-7 self-stretch text-base max-md:hidden">
         {links.map(([to, name]) => (
           <NavLink key={to} to={to} end className={TAB}>
             {name}
@@ -68,7 +68,7 @@ export default function Navbar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="right" className="p-0">
-          <SheetTitle className="flex h-[70px] items-center px-6">Pages</SheetTitle>
+          <SheetTitle className="flex h-[70px] items-center px-6 text-[22px] font-medium">Pages</SheetTitle>
           <SheetDescription className="sr-only">Everything in BillPlease</SheetDescription>
           <nav className="border-t text-lg">
             {links.map(([to, name]) => (

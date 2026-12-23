@@ -11,8 +11,8 @@ const FoodItem = ({ item, quantity = 0, onChange, disabled }) => {
   return (
     <article className="flex h-full flex-col p-4 md:p-5">
       <Dish name={item.name} className={`mx-auto mb-4 w-full max-w-[148px] ${soldOut ? "opacity-60 grayscale" : ""}`} />
-      <div className="flex items-baseline justify-between gap-3 text-lg font-medium leading-tight">
-        <h3 className="min-w-0 break-words">{item.name}</h3>
+      <div className="flex flex-wrap items-baseline gap-x-3 text-lg font-medium leading-tight">
+        <h3 className="min-w-0 flex-[1_1_6rem] break-words">{item.name}</h3>
         <span>{money(item.price)}</span>
       </div>
       <p className="mb-4 mt-1 break-words text-[15px] leading-snug text-muted-foreground">{item.description}</p>
