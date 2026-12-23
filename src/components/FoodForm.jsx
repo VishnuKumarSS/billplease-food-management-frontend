@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 import { reason } from "@services/api";
 
-import { money } from "@/lib/format";
 import Field, { Problem } from "./Field";
+import FoodItem from "./FoodItem";
 import PageTitle from "./PageTitle";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
@@ -49,13 +49,17 @@ const FoodForm = ({ title, action, start, onSave }) => {
         </form>
         <aside className="border-t bg-secondary p-5 md:border-l md:border-t-0 md:p-8">
           <p className="mb-3 text-muted-foreground">On the menu</p>
-          <div className="flex gap-4 border-2 border-foreground bg-card p-5">
-            <div className="min-w-0 flex-1">
-              <h3 className="break-words">{formData.name || "Name"}</h3>
-              <p className="break-words text-muted-foreground">{formData.description || "Description"}</p>
-            </div>
-            <span className="text-lg font-medium">{money(formData.price || 0)}</span>
+          <div className="max-w-64 border-2 border-foreground bg-card">
+            <FoodItem
+              item={{
+                ...formData,
+                name: formData.name || "Name",
+                description: formData.description || "Description",
+                price: formData.price || 0,
+              }}
+            />
           </div>
+          <p className="mt-3 max-w-64 text-muted-foreground">The picture follows the name.</p>
         </aside>
       </div>
     </main>

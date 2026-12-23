@@ -11,36 +11,38 @@ import { usePaged } from "@hooks/usePaged";
 
 import { cartLines, money, total } from "@/lib/format";
 
-/** The menu on the left, and the bill filling up on the right. */
+/** The menu on the left, and the bill printing out on the right. */
 function Home() {
-  const { rows, error, ...paging } = usePaged("/food/food-items/", 10);
+  const { rows, error, ...paging } = usePaged("/food/food-items/", 12);
   const { items, change, error: cartError } = useCart();
   const lines = cartLines(items ?? []);
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
   return (
     <main className="grid flex-1 md:grid-cols-[minmax(0,1fr)_340px]">
-      <div>
+      <div className="min-w-0">
         <PageTitle>Menu</PageTitle>
         <Problem className="mx-5 my-4 md:mx-8">{error || cartError}</Problem>
         {rows?.length === 0 && <p className="px-5 py-6 md:px-8">The menu is empty right now.</p>}
-        <ul>
+        <ul className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {rows?.map((item) => (
-            <FoodItem
-              key={item.id}
-              item={item}
-              quantity={lines.find((line) => line.id === item.id)?.quantity ?? 0}
-              onChange={change}
-              disabled={!items}
-            />
+            <li key={item.id} className="border-b border-r">
+              <FoodItem
+                item={item}
+                quantity={lines.find((line) => line.id === item.id)?.quantity}
+                onChange={change}
+                disabled={!items}
+              />
+            </li>
           ))}
         </ul>
         <Pages {...paging} />
       </div>
 
-      <aside className="border-l bg-secondary p-8 max-md:hidden">
-        <div className="sticky top-8">
-          <Bill hatched title="Your bill" lines={lines} empty="Add something from the menu.">
+      <aside className="-ml-px border-l bg-secondary px-9 py-7 max-md:hidden">
+        <div className="sticky top-7">
+          <div className="slot" aria-hidden="true" />
+          <Bill fresh title="Your bill" lines={lines} empty="Add something from the menu.">
             {count > 0 && (
               <Button asChild className="mt-5 w-full">
                 <Link to="/cart">Go to cart</Link>

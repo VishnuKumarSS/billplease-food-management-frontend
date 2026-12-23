@@ -19,6 +19,7 @@ const OrderWall = ({ title, path, empty, noteFor }) => {
         {rows?.map((order) => (
           <li key={order.id}>
             <Bill
+              plated
               title={`Order ${order.id}`}
               note={[noteFor?.(order), order.created_at && when(order.created_at)].filter(Boolean).join(", ")}
               lines={orderLines(order)}

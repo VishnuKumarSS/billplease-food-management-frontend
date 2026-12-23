@@ -28,6 +28,7 @@ const Cart = () => {
           <>
             <Bill
               hatched
+              plated
               title={`Order ${placed.id}`}
               note={placed.created_at && when(placed.created_at)}
               lines={orderLines(placed)}

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-const half = "grid w-9 place-items-center hover:bg-accent disabled:text-foreground/35 disabled:hover:bg-transparent";
+const half = "grid w-9 place-items-center hover:bg-secondary disabled:text-foreground/35 disabled:hover:bg-transparent";
 
 /** "Add" until there is one in the cart, then minus, the quantity and plus. */
 const Stepper = ({ name, quantity, available, onChange, disabled = false }) => {
@@ -12,9 +12,7 @@ const Stepper = ({ name, quantity, available, onChange, disabled = false }) => {
   }
   return (
     <span
-      className={`flex h-10 shrink-0 rounded-lg border-[1.5px] border-foreground font-medium [&>button:first-child]:rounded-l-md [&>button:last-child]:rounded-r-md ${
-        some ? "bg-secondary" : "bg-background"
-      }`}
+      className="flex h-10 shrink-0 rounded-lg border-[1.5px] border-foreground bg-background font-medium [&>button:first-child]:rounded-l-md [&>button:last-child]:rounded-r-md"
     >
       {some && (
         <>

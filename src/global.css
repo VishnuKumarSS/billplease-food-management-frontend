@@ -143,6 +143,35 @@
     @apply border-t-[1.5px] border-dashed border-foreground/40;
   }
 
+  /* The slot a bill is printed from. The bill below it loses its top edge. */
+  .slot {
+    @apply mx-[-10px] h-3 rounded-full bg-foreground;
+  }
+  .slot + .bill {
+    @apply -mt-1.5;
+  }
+  .slot + .bill::after {
+    top: 0;
+  }
+  .bill-line {
+    animation: print 0.25s ease-out;
+  }
+  @keyframes print {
+    from {
+      height: 0;
+      margin-top: 0;
+      opacity: 0;
+    }
+    to {
+      height: 1.4em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bill-line {
+      animation: none;
+    }
+  }
+
   .hatch {
     background: repeating-linear-gradient(135deg, oklch(var(--hatch)) 0 1.5px, transparent 1.5px 8px);
   }

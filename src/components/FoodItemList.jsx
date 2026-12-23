@@ -5,6 +5,7 @@ import { usePaged } from "@hooks/usePaged";
 import { api, auth } from "@services/api";
 
 import { money } from "@/lib/format";
+import Dish from "./Dish";
 import { Problem } from "./Field";
 import Pages from "./Pages";
 import PageTitle from "./PageTitle";
@@ -59,8 +60,13 @@ const FoodItemList = () => {
                 className="border-b max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-4 max-md:gap-y-2 max-md:px-5 max-md:py-4 md:[&>td]:px-4 md:[&>td]:py-3"
               >
                 <td className="max-md:w-full md:!pl-8">
-                  <h3 className="break-words">{item.name}</h3>
-                  <p className="break-words text-muted-foreground">{item.description}</p>
+                  <div className="flex items-center gap-4">
+                    <Dish name={item.name} className="w-12" />
+                    <div className="min-w-0">
+                      <h3 className="break-words">{item.name}</h3>
+                      <p className="break-words text-muted-foreground">{item.description}</p>
+                    </div>
+                  </div>
                 </td>
                 <td className="text-right font-medium">{money(item.price)}</td>
                 <td className={`text-right ${item.quantity_available > 0 ? "" : "text-destructive"}`}>
